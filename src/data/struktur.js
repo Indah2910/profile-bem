@@ -2,11 +2,12 @@
 // Foto: import gambar (mis. import foto from '../assets/anggota/rizky.jpg') lalu isi `foto`.
 // Status proker: 'Selesai' | 'Berjalan' | 'Perencanaan'
 
-// Tiga jabatan inti. Masing-masing punya tugas dan program kerja sendiri.
+// Jabatan inti. Masing-masing punya tugas dan program kerja sendiri.
+// `anggota` (opsional) = staf yang membantu jabatan tersebut.
 export const PIMPINAN = {
   presiden: {
     jabatan: 'Presiden Mahasiswa',
-    nama: 'Aditya Nugraha',
+    nama: 'Zacky Febrian Permana',
     foto: null,
     ringkas: 'Memimpin BEM dan menjadi wajah organisasi dalam menyuarakan aspirasi mahasiswa.',
     jobdesk: [
@@ -15,15 +16,22 @@ export const PIMPINAN = {
       'Mewakili BEM dalam forum internal dan eksternal kampus',
       'Menetapkan arah kebijakan dan program kerja kabinet',
     ],
-    proker: [
-      { judul: 'Rapat Kerja Kabinet', status: 'Selesai' },
-      { judul: 'Dialog Presiden Mahasiswa dengan Mahasiswa', status: 'Berjalan' },
-      { judul: 'Evaluasi Kabinet Semester', status: 'Perencanaan' },
+  },
+  wakil: {
+    jabatan: 'Wakil Presiden Mahasiswa',
+    nama: 'Raffi Ahmad Muzakki',
+    foto: null,
+    ringkas: 'Mendampingi Presiden Mahasiswa dan memastikan seluruh kementerian bergerak selaras.',
+    jobdesk: [
+      'Mendampingi dan mewakili Presiden Mahasiswa bila berhalangan',
+      'Mengoordinasikan dan memantau kinerja kementerian',
+      'Menjembatani komunikasi antar kementerian dan pimpinan',
+      'Memimpin evaluasi program kerja kabinet',
     ],
   },
   sekretaris: {
     jabatan: 'Sekretaris',
-    nama: 'Nabila Rahma',
+    nama: 'Indah Fitriyani',
     foto: null,
     ringkas: 'Menjaga administrasi BEM dan memeriksa proposal serta LPJ setiap unit.',
     jobdesk: [
@@ -33,13 +41,17 @@ export const PIMPINAN = {
       'Memantau kelengkapan administrasi kegiatan',
     ],
     proker: [
-      { judul: 'Digitalisasi Arsip BEM', status: 'Berjalan' },
-      { judul: 'Sosialisasi Penyusunan Proposal dan LPJ', status: 'Selesai' },
+      { judul: 'Lokakarya', status: 'Selesai' },
+      { judul: 'Inventaris', status: 'Selesai' },
+    ],
+    anggota: [
+      { nama: 'Putri Azzahra', jabatan: 'Sekretaris II', foto: null },
+      { nama: 'Siti AMaliah', jabatan: 'Sekretaris III', foto: null },
     ],
   },
   bendahara: {
     jabatan: 'Bendahara',
-    nama: 'Farhan Hidayat',
+    nama: 'Nabila Salwa Aulia',
     foto: null,
     ringkas: 'Mengelola keuangan BEM secara terbuka dan mencairkan dana kegiatan unit.',
     jobdesk: [
@@ -48,9 +60,9 @@ export const PIMPINAN = {
       'Memantau batas LPJ unit (maksimal 2 minggu setelah dana cair)',
       'Menyusun laporan keuangan berkala',
     ],
-    proker: [
-      { judul: 'Laporan Keuangan Terbuka', status: 'Berjalan' },
-      { judul: 'Pelatihan Penyusunan RAB', status: 'Selesai' },
+    proker: [],
+    anggota: [
+      { nama: 'Khoerima Zyarifah', jabatan: 'Bendahara II', foto: null },
     ],
   },
 }
@@ -61,13 +73,12 @@ export const KEMENTERIAN = [
     label: 'Dalam Negeri',
     nama: 'Kementerian Dalam Negeri',
     deskripsi: 'Mengurus kehidupan internal organisasi: pembinaan, kaderisasi, dan kekompakan pengurus.',
-    menteri: { nama: 'Rizky Pratama', foto: null },
-    anggota: [{ nama: 'Salsa Nuraini', foto: null }, { nama: 'Dimas Aditya', foto: null }],
+    menteri: { nama: 'Adinda Nur Fatwa Putri', foto: null },
+    anggota: [{ nama: 'Aura Benazir Maritza', foto: null }, { nama: 'Nabila Putri Azzahra', foto: null }, { nama: 'Juniarti Siadari', foto: null }, { nama: 'Rizqi Auliya Ramadhani', foto: null }],
     jobdesk: ['Pembinaan dan kaderisasi pengurus', 'Evaluasi kinerja antar kementerian', 'Menjaga kekompakan internal'],
     proker: [
-      { judul: 'Upgrading Pengurus', status: 'Selesai' },
-      { judul: 'Malam Keakraban', status: 'Selesai' },
-      { judul: 'Evaluasi Triwulan', status: 'Berjalan' },
+      { judul: 'AKSARA KAMPUS ( SIMBOL GAGASAN DAN PEMIKIRAN KRITIS)', status: 'Perencanaan' },
+      { judul: 'STUDENT VOICE CENTER', status: 'Perencanaan' },
     ],
   },
   {
@@ -75,12 +86,11 @@ export const KEMENTERIAN = [
     label: 'Luar Negeri',
     nama: 'Kementerian Luar Negeri',
     deskripsi: 'Menjalin hubungan dan kerja sama dengan BEM, organisasi, dan pihak eksternal.',
-    menteri: { nama: 'Alya Safitri', foto: null },
-    anggota: [{ nama: 'Bagas Wicaksono', foto: null }, { nama: 'Citra Lestari', foto: null }],
+    menteri: { nama: 'Mohammad Nur Rizqi Zamzami', foto: null },
+    anggota: [{ nama: 'Norma Zakiyatun Nisa', foto: null }, { nama: 'Muhammad Fatih Farhat', foto: null }, { nama: 'Jihan Nurfadiyah', foto: null }, { nama: 'Sabila Pasha', foto: null }],
     jobdesk: ['Menjalin relasi dengan BEM dan organisasi luar', 'Mewakili BEM pada forum eksternal', 'Membangun kolaborasi kegiatan'],
     proker: [
-      { judul: 'Studi Banding BEM', status: 'Selesai' },
-      { judul: 'Forum Silaturahmi BEM', status: 'Perencanaan' },
+      { judul: 'KELAS RAKYAT', status: 'Selesai' },
     ],
   },
   {
@@ -88,13 +98,11 @@ export const KEMENTERIAN = [
     label: 'Sosial',
     nama: 'Kementerian Sosial',
     deskripsi: 'Menggerakkan kepedulian sosial dan pengabdian kepada masyarakat.',
-    menteri: { nama: 'Eko Prasetyo', foto: null },
-    anggota: [{ nama: 'Fitri Handayani', foto: null }, { nama: 'Gilang Ramadhan', foto: null }],
+    menteri: { nama: 'Soffi Anindya', foto: null },
+    anggota: [{ nama: 'Danang Bagus Auzan', foto: null }, { nama: 'Naila Rizkiyah', foto: null }, { nama: 'Nayya Aulia Rahmawati', foto: null }, { nama: 'Adelina Wajyu Safitri', foto: null }],
     jobdesk: ['Mengelola kegiatan pengabdian masyarakat', 'Penggalangan dana sosial', 'Advokasi kesejahteraan mahasiswa'],
     proker: [
-      { judul: 'Bakti Sosial Desa Binaan', status: 'Selesai' },
-      { judul: 'Donasi Peduli Bencana', status: 'Selesai' },
-      { judul: 'Kampus Berbagi', status: 'Berjalan' },
+      { judul: 'Kunjungan Panti Asuhan', status: 'Selesai' },
     ],
   },
   {
@@ -102,12 +110,11 @@ export const KEMENTERIAN = [
     label: 'Digital dan Komunikasi',
     nama: 'Kementerian Digital dan Komunikasi',
     deskripsi: 'Mengelola website, media sosial, publikasi, dan dokumentasi kegiatan BEM.',
-    menteri: { nama: 'Hana Permata', foto: null },
-    anggota: [{ nama: 'Irfan Maulana', foto: null }, { nama: 'Jihan Kamila', foto: null }],
+    menteri: { nama: 'Novi Kusuma Wardani', foto: null },
+    anggota: [{ nama: 'Ayunnda Puan Indy Sadiyo', foto: null }, { nama: 'Muhammad Labib Al Farisi', foto: null }, { nama: 'Hepy Suci Rahmadani', foto: null }, { nama: 'Alif Fajar Shidiq', foto: null }],
     jobdesk: ['Mengelola website dan media sosial BEM', 'Dokumentasi dan publikasi kegiatan', 'Menyebarkan informasi resmi kampus'],
     proker: [
-      { judul: 'Peluncuran Website BEM', status: 'Berjalan' },
-      { judul: 'Pelatihan Desain Grafis', status: 'Selesai' },
+      { judul: 'CREATIVE POSTER COMPETITION', status: 'Selesai' },
     ],
   },
   {
@@ -115,12 +122,12 @@ export const KEMENTERIAN = [
     label: 'Minat dan Bakat',
     nama: 'Kementerian Minat dan Bakat',
     deskripsi: 'Menjadi wadah pengembangan minat, bakat, dan prestasi mahasiswa.',
-    menteri: { nama: 'Kevin Saputra', foto: null },
-    anggota: [{ nama: 'Laras Anindya', foto: null }, { nama: 'Muhammad Rafi', foto: null }],
+    menteri: { nama: 'Marcella GRace Sensiana Dhey', foto: null },
+    anggota: [{ nama: 'Muhammad Ikrar Muslim', foto: null }, { nama: 'Muhammad Naelul Author', foto: null }, { nama: 'Muhammad Adam Ardabili', foto: null}, { nama: 'Luthfi Tri Maharani', foto: null}],
     jobdesk: ['Wadah pengembangan minat dan bakat', 'Koordinasi dengan UKM', 'Menyelenggarakan lomba antar mahasiswa'],
     proker: [
-      { judul: 'Pekan Seni Mahasiswa', status: 'Perencanaan' },
-      { judul: 'Turnamen Olahraga', status: 'Selesai' },
+      { judul: 'TURNAMET E-SPORTS', status: 'Selesai' },
+      { judul: 'TSEMINAR KEPEMUDAAN MINAT BAKAT', status: 'Perencanaan' },
     ],
   },
 ]

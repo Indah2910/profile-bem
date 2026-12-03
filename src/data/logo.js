@@ -36,12 +36,18 @@ export const ANATOMI = [
 ]
 
 export const VARIASI = [
-  { judul: 'Lencana lengkap', gambar: lencana },
-  { judul: 'Lambang dalam lingkaran', gambar: lingkaran },
-  { judul: 'Lambang', gambar: lambang },
-  { judul: 'Susunan horizontal', gambar: lockupH, lebar: true },
-  { judul: 'Susunan vertikal', gambar: lockupV },
-  { judul: 'Singkatan', gambar: bemUhn, lebar: true },
+  { id: 'lencana', judul: 'Lencana lengkap', gambar: lencana,
+    deskripsi: 'Lambang di dalam lingkaran ganda, dilengkapi tulisan HARKAT NEGERI dan BADAN EKSEKUTIF MAHASISWA.' },
+  { id: 'lingkaran', judul: 'Lambang dalam lingkaran', gambar: lingkaran,
+    deskripsi: 'Lambang dengan satu lingkaran sebagai bingkai, tanpa tulisan.' },
+  { id: 'lambang', judul: 'Lambang', gambar: lambang,
+    deskripsi: 'Lambang tanpa bingkai dan tanpa tulisan.' },
+  { id: 'horizontal', judul: 'Susunan horizontal', gambar: lockupH,
+    deskripsi: 'Lambang di kiri, tulisan BEM dan Universitas Harkat Negeri di sebelah kanan.' },
+  { id: 'vertikal', judul: 'Susunan vertikal', gambar: lockupV,
+    deskripsi: 'Lambang di atas, tulisan Badan Eksekutif Mahasiswa dan Universitas Harkat Negeri di bawah.' },
+  { id: 'singkatan', judul: 'Singkatan', gambar: bemUhn,
+    deskripsi: 'Lambang dengan tulisan BEM UHN.' },
 ]
 
 export const WARNA = [
@@ -57,5 +63,16 @@ export const TIPOGRAFI = [
   { nama: 'Poppins Semi Bold', kelas: 'font-semibold' },
 ]
 
-// Isi makna logo kabinet di sini (satu kalimat per poin). Selama kosong, tampil pesan sementara.
-export const KABINET = { poin: [] }
+// Makna logo kabinet. TEKS INI DRAF yang ditulis dari bentuk logonya (api, lengkung, lingkaran).
+// Ganti dengan filosofi resmi, lalu ubah draf menjadi false agar label "Teks draf" hilang.
+export const KABINET = {
+  draf: true,
+  tagline: 'Bersatu menyalakan semangat untuk Harkat Negeri',
+  deskripsi:
+    'Logo kabinet menggambarkan nyala semangat seluruh pengurus yang bergerak bersama. Api di tengah menjadi pusat energi, dirangkul oleh bentuk melengkung dan lingkaran yang menyatukan seluruh kementerian dalam satu tujuan.',
+  unsur: [
+    { judul: 'Api', teks: 'Semangat dan keberanian yang terus menyala dalam melayani mahasiswa.' },
+    { judul: 'Lengkung', teks: 'Perlindungan sekaligus kebebasan untuk menyuarakan aspirasi.' },
+    { judul: 'Lingkaran', teks: 'Persatuan dan kebersamaan seluruh kementerian.' },
+  ],
+}

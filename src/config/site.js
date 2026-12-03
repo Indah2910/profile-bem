@@ -1,8 +1,8 @@
 // Identitas, menu, dan kontak: ubah di sini, tampil otomatis di Navbar dan Footer.
 export const SITE = {
   nama: 'BEM Universitas Harkat Negeri',
-  singkat: 'BEM HN',
-  kabinet: 'Kabinet Cakra Bakti',
+  singkat: 'BEM UHN',
+  kabinet: 'Kabinet Cakra Bhakti',
   periode: '2026/2027',
   alamat: 'Sekretariat BEM, Kampus Mataram, Universitas Harkat Negeri',
 }

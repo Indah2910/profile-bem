@@ -26,8 +26,9 @@ export default function Statistik() {
 
   // Semua angka dihitung dari data struktur, jadi otomatis ikut berubah.
   const jabatan = Object.values(PIMPINAN)
-  const pengurus = jabatan.length + KEMENTERIAN.reduce((a, k) => a + 1 + k.anggota.length, 0)
-  const semuaProker = [...jabatan.flatMap((j) => j.proker), ...KEMENTERIAN.flatMap((k) => k.proker)]
+  const stafJabatan = jabatan.reduce((a, j) => a + (j.anggota?.length ?? 0), 0)
+  const pengurus = jabatan.length + stafJabatan + KEMENTERIAN.reduce((a, k) => a + 1 + k.anggota.length, 0)
+  const semuaProker = [...jabatan.flatMap((j) => j.proker ?? []), ...KEMENTERIAN.flatMap((k) => k.proker)]
   const selesai = semuaProker.filter((p) => p.status === 'Selesai').length
   const items = [
     [KEMENTERIAN.length, 'Kementerian'],
