@@ -1,17 +1,12 @@
-import { Link, NavLink, Outlet } from 'react-router-dom'
+import { Link, Outlet } from 'react-router-dom'
 import { SITE } from '../../config/site'
 import { useAuth } from '../../context/AuthContext'
-import { ADMIN_MENU, ROLE_LABEL } from '../../data/peran'
+import { ROLE_LABEL } from '../../data/peran'
 import Logo from '../common/Logo'
-
-const linkCls = ({ isActive }) =>
-  `whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium transition-colors duration-300 ${
-    isActive ? 'bg-maroon text-white' : 'text-rose-100 hover:bg-maroon/70 hover:text-white'
-  }`
+import MenuAdmin from './MenuAdmin'
 
 export default function AdminLayout() {
   const { role, nama, session, signOut } = useAuth()
-  const menu = ADMIN_MENU.filter((m) => role === 'super' || m.roles.includes(role))
 
   return (
     <div className="min-h-screen bg-cream lg:flex">
@@ -24,9 +19,7 @@ export default function AdminLayout() {
           </span>
         </Link>
 
-        <nav className="flex gap-1 overflow-x-auto px-3 pb-3 lg:flex-1 lg:flex-col lg:overflow-visible">
-          {menu.map((m) => <NavLink key={m.to} to={m.to} className={linkCls}>{m.label}</NavLink>)}
-        </nav>
+        <MenuAdmin role={role} />
 
         <div className="flex items-center justify-between gap-3 border-t border-maroon p-4 text-sm">
           <div className="min-w-0">

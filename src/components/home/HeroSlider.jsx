@@ -1,14 +1,18 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { SLIDES } from '../../data/slides'
+import useSlides from '../../hooks/useSlides'
 
 const JEDA = 5500 // ms antar slide
 
 export default function HeroSlider({ children }) {
+  const { slides: SLIDES } = useSlides()
   const [i, setI] = useState(0)
   const [tahan, setTahan] = useState(false) // berhenti sementara saat disorot
   const awalSentuh = useRef(0)
   const n = SLIDES.length
   const ke = useCallback((x) => setI((x + n) % n), [n])
+
+  // Jumlah slide bisa berubah setelah data dari database tiba.
+  useEffect(() => { if (i >= n) setI(0) }, [i, n])
 
   // Putar otomatis. Timer diulang setiap slide berganti (termasuk saat diklik manual).
   useEffect(() => {
@@ -61,7 +65,7 @@ export default function HeroSlider({ children }) {
       <div className="absolute inset-0 bg-gradient-to-r from-maroon-dark/70 via-transparent to-transparent" />
 
       <div className="relative z-10 flex h-full flex-col justify-end">
-        <div className="mx-auto w-full max-w-6xl px-4 pb-24 sm:pb-28">{children(SLIDES[i])}</div>
+        <div className="mx-auto w-full max-w-6xl px-4 pb-24 sm:pb-28">{children(SLIDES[i] ?? SLIDES[0])}</div>
       </div>
 
       {n > 1 && (

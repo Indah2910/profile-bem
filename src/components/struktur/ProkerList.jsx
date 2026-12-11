@@ -20,10 +20,15 @@ export default function ProkerList({ proker }) {
       </div>
       {tampil.length === 0 && <p className="text-sm text-stone-500">Belum ada program kerja pada status ini.</p>}
       <ul className="divide-y divide-rose-100">
-        {tampil.map((p) => (
-          <li key={p.judul} className="flex items-center justify-between gap-3 py-2.5">
-            <span>{p.judul}</span>
-            <Badge status={p.status} />
+        {tampil.map((p, i) => (
+          <li key={`${p.judul}-${i}`} className="py-2.5">
+            <div className="flex items-center justify-between gap-3">
+              <span>{p.judul}</span>
+              <Badge status={p.status} />
+            </div>
+            {(p.waktu || p.keterangan) && (
+              <p className="mt-0.5 text-xs text-stone-500">{[p.waktu, p.keterangan].filter(Boolean).join(' · ')}</p>
+            )}
           </li>
         ))}
       </ul>

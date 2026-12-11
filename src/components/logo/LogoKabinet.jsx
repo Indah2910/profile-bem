@@ -1,9 +1,10 @@
-import { KABINET } from '../../data/logo'
+import useKabinet from '../../hooks/useKabinet'
 import { SITE } from '../../config/site'
 import Logo from '../common/Logo'
 import Reveal from '../ui/Reveal'
 
 export default function LogoKabinet() {
+  const KABINET = useKabinet()
   return (
     <section className="px-4 py-16">
       <Reveal>

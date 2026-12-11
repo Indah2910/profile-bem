@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { PIMPINAN, KEMENTERIAN } from '../../data/struktur'
+import useStruktur from '../../hooks/useStruktur'
 import useDilihat from '../../hooks/useDilihat'
 
 // Angka naik dari 0 ke target saat strip masuk layar.
@@ -23,6 +23,7 @@ function Angka({ target, aktif }) {
 
 export default function Statistik() {
   const [ref, dilihat] = useDilihat(0.3)
+  const { pimpinan: PIMPINAN, kementerian: KEMENTERIAN } = useStruktur()
 
   // Semua angka dihitung dari data struktur, jadi otomatis ikut berubah.
   const jabatan = Object.values(PIMPINAN)

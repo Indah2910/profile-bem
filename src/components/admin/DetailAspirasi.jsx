@@ -5,7 +5,8 @@ import Button from '../ui/Button'
 import Field, { inputCls } from '../ui/Field'
 import Saklar from '../ui/Saklar'
 
-export default function DetailAspirasi({ item, onTutup, onSimpan }) {
+// Panel geser dari kanan: baca, ubah status, tanggapi, edit isi, atau hapus aspirasi.
+export default function DetailAspirasi({ item, onTutup, onSimpan, onEdit, onHapus }) {
   const [status, setStatus] = useState(item.status)
   const [tanggapan, setTanggapan] = useState(item.tanggapan ?? '')
   const [publik, setPublik] = useState(item.publik)
@@ -22,12 +23,8 @@ export default function DetailAspirasi({ item, onTutup, onSimpan }) {
     if (publik && !tanggapan.trim()) return setGalat('Tulis tanggapan dulu sebelum menampilkannya di halaman publik.')
     setGalat('')
     setBusy(true)
-    try {
-      await onSimpan(item, { status, tanggapan, publik })
-    } catch {
-      setGalat('Gagal menyimpan. Coba lagi.')
-      setBusy(false)
-    }
+    try { await onSimpan(item, { status, tanggapan, publik }) }
+    catch { setGalat('Gagal menyimpan. Coba lagi.'); setBusy(false) }
   }
 
   return (
@@ -44,6 +41,10 @@ export default function DetailAspirasi({ item, onTutup, onSimpan }) {
             <p className="text-xs text-stone-500">{item.kategori} · {tglWaktu(item.created_at)}</p>
             <h3 className="mt-1 text-xl">{item.judul}</h3>
             <p className="mt-3 whitespace-pre-wrap rounded-xl bg-cream p-4 text-stone-800">{item.isi}</p>
+            <div className="mt-3 flex gap-2">
+              <button onClick={() => onEdit(item)} className="rounded-lg border border-maroon px-3 py-1.5 text-xs font-semibold text-maroon transition-colors hover:bg-maroon hover:text-white">Edit isi</button>
+              <button onClick={() => onHapus(item)} className="rounded-lg border border-red-300 px-3 py-1.5 text-xs font-semibold text-red-700 transition-colors hover:bg-red-50">Hapus</button>
+            </div>
           </div>
 
           <div className="rounded-xl border border-rose-100 p-4 text-sm">
@@ -62,19 +63,16 @@ export default function DetailAspirasi({ item, onTutup, onSimpan }) {
               {STATUS_ASPIRASI.map((s) => <option key={s}>{s}</option>)}
             </select>
           </Field>
-
           <Field label="Tanggapan BEM" hint="Kosongkan jika belum ada tanggapan.">
             <textarea className={`${inputCls} min-h-28 resize-y`} value={tanggapan} onChange={(e) => setTanggapan(e.target.value)} />
           </Field>
-
           <Saklar aktif={publik} onUbah={setPublik} label="Tampilkan di halaman publik"
             deskripsi="Judul, isi, dan tanggapan tampil tanpa nama. Pastikan tidak memuat data pribadi." />
-
           {galat && <p className="rounded-lg bg-red-50 p-3 text-sm text-red-800">{galat}</p>}
         </div>
 
         <div className="border-t border-rose-100 p-4">
-          <Button onClick={simpan} disabled={busy} className="w-full">{busy ? 'Menyimpan...' : 'Simpan perubahan'}</Button>
+          <Button onClick={simpan} disabled={busy} className="w-full">{busy ? 'Menyimpan...' : 'Simpan status dan tanggapan'}</Button>
         </div>
       </aside>
     </div>

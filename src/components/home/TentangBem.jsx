@@ -1,12 +1,15 @@
-import { TENTANG } from '../../data/profil'
-import { SLIDES } from '../../data/slides'
+import useProfil from '../../hooks/useProfil'
+import useSlides from '../../hooks/useSlides'
 import Reveal from '../ui/Reveal'
 import SectionTitle from '../ui/SectionTitle'
 
-// Memakai foto terakhir dari folder hero. Kalau belum ada foto, tampil kotak maroon.
-const foto = SLIDES.filter((s) => s.src).at(-1)?.src
 
 export default function TentangBem() {
+  const { tentang: TENTANG } = useProfil()
+  // Foto terakhir dari slide. Kalau belum ada foto, tampil kotak maroon.
+  const { slides } = useSlides()
+  const foto = slides.filter((x) => x.src).at(-1)?.src
+
   return (
     <section className="mx-auto max-w-6xl px-4 pb-16 pt-20">
       <Reveal><SectionTitle>Apa itu BEM?</SectionTitle></Reveal>

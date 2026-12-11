@@ -1,9 +1,10 @@
-import { VISI, MISI } from '../../data/profil'
+import useProfil from '../../hooks/useProfil'
 import Card from '../ui/Card'
 import Reveal from '../ui/Reveal'
 import SectionTitle from '../ui/SectionTitle'
 
 export default function VisiMisi() {
+  const { visi: VISI, misi: MISI } = useProfil()
   return (
     <section className="border-y border-rose-100 bg-white py-16">
       <div className="mx-auto max-w-6xl px-4">

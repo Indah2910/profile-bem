@@ -2,14 +2,17 @@ import { useCallback, useEffect, useState } from 'react'
 import { supabase } from '../../lib/supabase'
 import { useAuth } from '../../context/AuthContext'
 import { KATEGORI_ASPIRASI, STATUS_ASPIRASI } from '../../data/aspirasi'
-import { ambilSemua, perbaruiAspirasi } from '../../services/aspirasi'
+import { ambilSemua, hapusAspirasi, kirimAspirasi, perbaruiAspirasi, ubahIsiAspirasi } from '../../services/aspirasi'
 import DetailAspirasi from '../../components/admin/DetailAspirasi'
+import FormAspirasiAdmin from '../../components/admin/FormAspirasiAdmin'
 import RingkasanAspirasi from '../../components/admin/RingkasanAspirasi'
 import TabelAspirasi from '../../components/admin/TabelAspirasi'
 import PesanKonfigurasi from '../../components/common/PesanKonfigurasi'
 import Button from '../../components/ui/Button'
-import Tabs from '../../components/ui/Tabs'
 import { inputCls } from '../../components/ui/Field'
+import Konfirmasi from '../../components/ui/Konfirmasi'
+import Modal from '../../components/ui/Modal'
+import Tabs from '../../components/ui/Tabs'
 
 export default function DashboardAspirasi() {
   const { session } = useAuth()
@@ -20,6 +23,9 @@ export default function DashboardAspirasi() {
   const [kategori, setKategori] = useState('semua')
   const [cari, setCari] = useState('')
   const [pilih, setPilih] = useState(null)
+  const [form, setForm] = useState(null) // { item? } : tanpa item = tambah baru
+  const [hapus, setHapus] = useState(null)
+  const [busyHapus, setBusyHapus] = useState(false)
 
   const muat = useCallback(async () => {
     setMemuat(true)
@@ -33,10 +39,35 @@ export default function DashboardAspirasi() {
 
   if (!supabase) return <PesanKonfigurasi />
 
+  // Ubah status dan tanggapan
   const simpan = async (item, patch) => {
     const baru = await perbaruiAspirasi(item.id, { ...patch, userId: session.user.id })
     setDaftar((d) => d.map((x) => (x.id === item.id ? baru : x)))
     setPilih(null)
+  }
+
+  // Tambah aspirasi baru atau edit isi aspirasi
+  const simpanForm = async (f) => {
+    if (form.item) {
+      const baru = await ubahIsiAspirasi(form.item.id, f)
+      setDaftar((d) => d.map((x) => (x.id === baru.id ? baru : x)))
+      setPilih((p) => (p && p.id === baru.id ? baru : p))
+    } else {
+      await kirimAspirasi(f)
+      await muat()
+    }
+    setForm(null)
+  }
+
+  const konfirmHapus = async () => {
+    setBusyHapus(true)
+    try {
+      await hapusAspirasi(hapus.id)
+      setDaftar((d) => d.filter((x) => x.id !== hapus.id))
+      setPilih(null)
+    } catch { setGalat('Aspirasi gagal dihapus. Coba lagi.') }
+    setHapus(null)
+    setBusyHapus(false)
   }
 
   const kata = cari.trim().toLowerCase()
@@ -52,9 +83,12 @@ export default function DashboardAspirasi() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold text-maroon sm:text-3xl">Aspirasi Mahasiswa</h1>
-          <p className="text-sm text-stone-600">Klik baris untuk membaca, mengubah status, dan menanggapi.</p>
+          <p className="text-sm text-stone-600">Klik baris untuk membaca, menanggapi, mengedit, atau menghapus.</p>
         </div>
-        <Button variant="outline" onClick={muat} disabled={memuat}>{memuat ? 'Memuat...' : 'Muat ulang'}</Button>
+        <div className="flex gap-2">
+          <Button variant="outline" onClick={muat} disabled={memuat}>{memuat ? 'Memuat...' : 'Muat ulang'}</Button>
+          <Button onClick={() => setForm({})}>+ Tambah aspirasi</Button>
+        </div>
       </div>
 
       <RingkasanAspirasi daftar={daftar} />
@@ -75,7 +109,20 @@ export default function DashboardAspirasi() {
 
       {galat && <p className="rounded-xl bg-red-50 p-4 text-sm text-red-800">{galat}</p>}
       {!galat && <TabelAspirasi daftar={tampil} onBuka={setPilih} />}
-      {pilih && <DetailAspirasi item={pilih} onTutup={() => setPilih(null)} onSimpan={simpan} />}
+
+      {pilih && (
+        <DetailAspirasi key={pilih.id} item={pilih} onTutup={() => setPilih(null)} onSimpan={simpan}
+          onEdit={(item) => setForm({ item })} onHapus={setHapus} />
+      )}
+      {form && (
+        <Modal judul={form.item ? 'Edit aspirasi' : 'Tambah aspirasi'} onTutup={() => setForm(null)}>
+          <FormAspirasiAdmin awal={form.item} onSimpan={simpanForm} onBatal={() => setForm(null)} />
+        </Modal>
+      )}
+      {hapus && (
+        <Konfirmasi judul="Hapus aspirasi?" busy={busyHapus} onBatal={() => setHapus(null)} onOk={konfirmHapus}
+          teks={`Aspirasi "${hapus.judul}" akan dihapus permanen beserta tanggapannya, dan tidak bisa dikembalikan.`} />
+      )}
     </div>
   )
 }

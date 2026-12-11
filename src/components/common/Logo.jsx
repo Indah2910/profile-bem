@@ -1,16 +1,19 @@
 import logoBem from '../../assets/bem.png'
 import logoKabinet from '../../assets/kabinet.png'
+import useLogo from '../../hooks/useLogo'
 
 const sumber = { bem: logoBem, kabinet: logoKabinet }
 const alt = { bem: 'Logo BEM', kabinet: 'Logo Kabinet' }
 
 export default function Logo({ variant = 'bem', size = 64, className = '' }) {
+  const kustom = useLogo()
+  const src = kustom[variant] ?? sumber[variant]
   return (
     <img
-      src={sumber[variant]}
+      src={src}
       alt={alt[variant]}
       style={{ height: size, width: 'auto' }}
-      className={className}
+      className={`transition-opacity duration-300 ${kustom.memuat ? 'opacity-0' : 'opacity-100'} ${className}`}
     />
   )
 }

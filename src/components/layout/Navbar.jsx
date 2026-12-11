@@ -43,8 +43,7 @@ export default function Navbar() {
 
       {/* Menu mobile: membuka dan menutup dengan animasi tinggi */}
       <div
-        aria-hidden={!open}
-        className={`grid transition-[grid-template-rows] duration-300 ease-out lg:hidden ${open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
+        className={`grid transition-[grid-template-rows,visibility] duration-300 ease-out lg:hidden ${open ? 'visible grid-rows-[1fr]' : 'invisible grid-rows-[0fr]'}`}
       >
         <nav className="overflow-hidden" onClick={() => setOpen(false)}>
           <div className="flex flex-col gap-1 border-t border-maroon px-4 pb-4 pt-2">

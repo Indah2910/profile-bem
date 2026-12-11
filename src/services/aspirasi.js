@@ -47,3 +47,29 @@ export async function perbaruiAspirasi(id, { status, tanggapan, publik, userId }
   if (error) throw error
   return data
 }
+
+// Admin: mengubah isi aspirasi (kategori, judul, isi, dan identitas pengirim).
+export async function ubahIsiAspirasi(id, f) {
+  const { data, error } = await supabase
+    .from('aspirations')
+    .update({
+      kategori: f.kategori,
+      judul: f.judul.trim(),
+      isi: f.isi.trim(),
+      anon: f.anon,
+      nama: f.anon ? null : f.nama?.trim() || null,
+      nim: f.anon ? null : f.nim?.trim() || null,
+      email: f.anon ? null : f.email?.trim() || null,
+    })
+    .eq('id', id)
+    .select()
+    .single()
+  if (error) throw error
+  return data
+}
+
+// Admin: menghapus aspirasi secara permanen.
+export async function hapusAspirasi(id) {
+  const { error } = await supabase.from('aspirations').delete().eq('id', id)
+  if (error) throw error
+}

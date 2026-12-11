@@ -1,10 +1,11 @@
-import { PIMPINAN } from '../../data/struktur'
+import useStruktur from '../../hooks/useStruktur'
 import Reveal from '../ui/Reveal'
 import SectionTitle from '../ui/SectionTitle'
 import DivisiJabatan from './DivisiJabatan'
 import KartuJabatan from './KartuJabatan'
 
 export default function PimpinanSection() {
+  const { pimpinan: PIMPINAN } = useStruktur()
   return (
     <section className="space-y-14">
       <div>
@@ -19,12 +20,12 @@ export default function PimpinanSection() {
 
       <div>
         <Reveal><SectionTitle>Sekretaris</SectionTitle></Reveal>
-        <DivisiJabatan data={PIMPINAN.sekretaris} aksi={{ label: 'Pantau Proposal dan LPJ', to: '/proposal' }} />
+        <DivisiJabatan data={PIMPINAN.sekretaris} />
       </div>
 
       <div>
         <Reveal><SectionTitle>Bendahara</SectionTitle></Reveal>
-        <DivisiJabatan data={PIMPINAN.bendahara} aksi={{ label: 'Lihat Transparansi Dana', to: '/transparansi' }} />
+        <DivisiJabatan data={PIMPINAN.bendahara} />
       </div>
     </section>
   )
