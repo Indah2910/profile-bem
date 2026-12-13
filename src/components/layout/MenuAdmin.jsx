@@ -1,13 +1,10 @@
 import { useEffect, useState } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
-import { ADMIN_MENU } from '../../data/peran'
 
 const linkCls = ({ isActive }) =>
   `block whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium transition-colors duration-300 ${
     isActive ? 'bg-maroon text-white' : 'text-rose-100 hover:bg-maroon/70 hover:text-white'
   }`
-
-const boleh = (m, role) => !m.roles || role === 'super' || m.roles.includes(role)
 
 // Kelompok menu yang bisa dibuka dan ditutup. Otomatis terbuka saat salah satu halamannya aktif.
 function Grup({ judul, anak }) {
@@ -34,24 +31,19 @@ function Grup({ judul, anak }) {
   )
 }
 
-export default function MenuAdmin({ role }) {
-  const menu = ADMIN_MENU
-    .filter((m) => boleh(m, role))
-    .map((m) => (m.anak ? { ...m, anak: m.anak.filter((a) => boleh(a, role)) } : m))
-    .filter((m) => !m.anak || m.anak.length > 0)
+export default function MenuAdmin({ menu }) {
   const daun = menu.flatMap((m) => m.anak ?? [m])
-
   return (
     <>
       {/* Layar kecil: semua halaman berjajar mendatar */}
       <nav className="flex gap-1 overflow-x-auto px-3 pb-3 lg:hidden">
-        {daun.map((m) => <NavLink key={m.to} to={m.to} className={linkCls}>{m.label}</NavLink>)}
+        {daun.map((m) => <NavLink key={m.to} to={m.to} end={m.akhir} className={linkCls}>{m.label}</NavLink>)}
       </nav>
       {/* Layar lebar: kelompok bertingkat */}
       <nav className="hidden flex-1 flex-col gap-1 overflow-y-auto px-3 pb-3 lg:flex">
         {menu.map((m) => (m.anak
           ? <Grup key={m.label} judul={m.label} anak={m.anak} />
-          : <NavLink key={m.to} to={m.to} className={linkCls}>{m.label}</NavLink>))}
+          : <NavLink key={m.to} to={m.to} end={m.akhir} className={linkCls}>{m.label}</NavLink>))}
       </nav>
     </>
   )

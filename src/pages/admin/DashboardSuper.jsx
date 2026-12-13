@@ -2,13 +2,13 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { supabase } from '../../lib/supabase'
 import { ambilSemua } from '../../services/aspirasi'
-import { ADMIN_MENU } from '../../data/peran'
+import { MENU_SUPER } from '../../data/peran'
 import RingkasanAspirasi from '../../components/admin/RingkasanAspirasi'
 import PesanKonfigurasi from '../../components/common/PesanKonfigurasi'
 import Card from '../../components/ui/Card'
 
-// Pintasan ke semua halaman kelola (diambil dari menu agar selalu sama).
-const PINTASAN = ADMIN_MENU.flatMap((m) => m.anak ?? [m]).filter((m) => m.to !== '/admin/super' && m.to !== '/admin/akun-saya')
+// Pintasan ke halaman kelola (diambil dari menu agar selalu sama).
+const PINTASAN = MENU_SUPER.flatMap((m) => m.anak ?? [m]).filter((m) => !m.akhir && m.label !== 'Akun Saya')
 
 export default function DashboardSuper() {
   const [daftar, setDaftar] = useState([])

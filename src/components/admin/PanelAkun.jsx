@@ -31,7 +31,12 @@ export default function PanelAkun() {
 
   const konfirmHapus = async () => {
     setBusy(true)
-    try { await hapusAkun(hapus.id); setHapus(null); await muat() }
+    try {
+      const r = await hapusAkun(hapus.id)
+      setHapus(null)
+      await muat()
+      if (r?.langsung) setGalat('Peran akun dicabut, tetapi akun login-nya belum dihapus karena fungsi kelola-admin belum terpasang. Hapus akunnya di Supabase: Authentication, Users.')
+    }
     catch (e) { setGalat(e.message); setHapus(null) }
     setBusy(false)
   }

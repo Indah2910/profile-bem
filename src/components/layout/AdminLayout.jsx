@@ -5,7 +5,8 @@ import { ROLE_LABEL } from '../../data/peran'
 import Logo from '../common/Logo'
 import MenuAdmin from './MenuAdmin'
 
-export default function AdminLayout() {
+// Kerangka umum dashboard. Isi menunya ditentukan oleh LayoutSuper atau LayoutAspirasi.
+export default function AdminLayout({ judul, menu }) {
   const { role, nama, session, signOut } = useAuth()
 
   return (
@@ -14,12 +15,12 @@ export default function AdminLayout() {
         <Link to="/" className="flex items-center gap-3 p-4">
           <Logo variant="bem" size={40} />
           <span className="leading-tight">
-            <span className="block font-semibold">Dashboard</span>
+            <span className="block font-semibold">Dashboard {judul}</span>
             <span className="block text-xs text-gold">{SITE.singkat}</span>
           </span>
         </Link>
 
-        <MenuAdmin role={role} />
+        <MenuAdmin menu={menu} />
 
         <div className="flex items-center justify-between gap-3 border-t border-maroon p-4 text-sm">
           <div className="min-w-0">

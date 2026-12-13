@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ROLE_LABEL } from '../../data/peran'
+import { ROLE_KETERANGAN, ROLE_LABEL } from '../../data/peran'
 import Button from '../ui/Button'
 import Field, { inputCls } from '../ui/Field'
 
@@ -67,7 +67,7 @@ export default function FormAkun({ mode, akun, onSimpan, onSelesai }) {
         <input type="email" className={`${inputCls} disabled:bg-stone-100`} value={f.email} onChange={set('email')} disabled={mode === 'ubah'} autoComplete="off" />
       </Field>
       <Field label="Nama pengurus" error={galat.nama}><input className={inputCls} value={f.nama} onChange={set('nama')} /></Field>
-      <Field label="Peran">
+      <Field label="Peran" hint={ROLE_KETERANGAN[f.role]}>
         <select className={inputCls} value={f.role} onChange={set('role')}>
           {Object.entries(ROLE_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
         </select>

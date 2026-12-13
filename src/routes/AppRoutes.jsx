@@ -1,6 +1,7 @@
 import { Routes, Route, Navigate } from 'react-router-dom'
 import PublicLayout from '../components/layout/PublicLayout'
-import AdminLayout from '../components/layout/AdminLayout'
+import LayoutSuper from '../components/layout/LayoutSuper'
+import LayoutAspirasi from '../components/layout/LayoutAspirasi'
 import ProtectedRoute from '../components/auth/ProtectedRoute'
 import HalamanAdmin from '../components/admin/HalamanAdmin'
 import PanelAkun from '../components/admin/PanelAkun'
@@ -19,9 +20,7 @@ import AkunSaya from '../pages/admin/AkunSaya'
 import DashboardAspirasi from '../pages/admin/DashboardAspirasi'
 import DashboardSuper from '../pages/admin/DashboardSuper'
 
-const izin = (allow, el) => <ProtectedRoute allow={allow}>{el}</ProtectedRoute>
-// Halaman khusus Super Admin dengan judul dan keterangan di atasnya.
-const khusus = (judul, deskripsi, el) => izin(['super'], <HalamanAdmin judul={judul} deskripsi={deskripsi}>{el}</HalamanAdmin>)
+const halaman = (judul, deskripsi, el) => <HalamanAdmin judul={judul} deskripsi={deskripsi}>{el}</HalamanAdmin>
 
 export default function AppRoutes() {
   return (
@@ -34,20 +33,27 @@ export default function AppRoutes() {
         <Route path="*" element={<NotFound />} />
       </Route>
 
-      <Route element={<ProtectedRoute><AdminLayout /></ProtectedRoute>}>
-        <Route path="/admin" element={<AdminIndex />} />
-        <Route path="/admin/super" element={izin(['super'], <DashboardSuper />)} />
-        <Route path="/admin/aspirasi" element={izin(['aspirasi'], <DashboardAspirasi />)} />
+      {/* /admin langsung mengarahkan ke dashboard sesuai peran */}
+      <Route path="/admin" element={<ProtectedRoute><AdminIndex /></ProtectedRoute>} />
 
-        <Route path="/admin/konten" element={<Navigate to="/admin/konten/slide" replace />} />
-        <Route path="/admin/konten/slide" element={khusus('Slide Beranda', 'Foto yang berganti otomatis di bagian paling atas Beranda.', <EditorSlide />)} />
-        <Route path="/admin/konten/profil" element={khusus('Tentang, Visi, dan Misi', 'Teks "Apa itu BEM", visi, dan daftar misi di Beranda.', <EditorProfil />)} />
-        <Route path="/admin/konten/logo" element={khusus('Logo dan Kabinet', 'Gambar logo BEM dan kabinet, serta makna logo kabinet.', <EditorLogo />)} />
-        <Route path="/admin/konten/kepengurusan" element={khusus('Kepengurusan', 'Profil, tugas, anggota, dan program kerja setiap kelompok.', <EditorPengurus />)} />
-        <Route path="/admin/konten/kontak" element={khusus('Kontak', 'Instagram, email, dan kontak lain di bagian bawah web.', <EditorKontak />)} />
+      {/* Dashboard Super Admin: hanya untuk peran super (termasuk menu Aspirasi) */}
+      <Route path="/admin/super" element={<ProtectedRoute allow={['super']}><LayoutSuper /></ProtectedRoute>}>
+        <Route index element={<DashboardSuper />} />
+        <Route path="aspirasi" element={<DashboardAspirasi />} />
+        <Route path="konten" element={<Navigate to="slide" replace />} />
+        <Route path="konten/slide" element={halaman('Slide Beranda', 'Foto yang berganti otomatis di bagian paling atas Beranda.', <EditorSlide />)} />
+        <Route path="konten/profil" element={halaman('Tentang, Visi, dan Misi', 'Teks "Apa itu BEM", visi, dan daftar misi di Beranda.', <EditorProfil />)} />
+        <Route path="konten/logo" element={halaman('Logo dan Kabinet', 'Gambar logo BEM dan kabinet, serta makna logo kabinet.', <EditorLogo />)} />
+        <Route path="konten/kepengurusan" element={halaman('Kepengurusan', 'Profil, tugas, anggota, dan program kerja setiap kelompok.', <EditorPengurus />)} />
+        <Route path="konten/kontak" element={halaman('Kontak', 'Instagram, email, dan kontak lain di bagian bawah web.', <EditorKontak />)} />
+        <Route path="akun" element={halaman('Daftar Admin', 'Tambah, ubah, atau hapus pengurus yang boleh masuk ke dashboard.', <PanelAkun />)} />
+        <Route path="akun-saya" element={halaman('Akun Saya', undefined, <AkunSaya />)} />
+      </Route>
 
-        <Route path="/admin/akun" element={khusus('Daftar Admin', 'Tambah, ubah, atau hapus pengurus yang boleh masuk ke dashboard.', <PanelAkun />)} />
-        <Route path="/admin/akun-saya" element={izin(['aspirasi'], <HalamanAdmin judul="Akun Saya"><AkunSaya /></HalamanAdmin>)} />
+      {/* Dashboard Aspirasi: khusus Admin Aspirasi */}
+      <Route path="/admin/aspirasi" element={<ProtectedRoute allow={['aspirasi']}><LayoutAspirasi /></ProtectedRoute>}>
+        <Route index element={<DashboardAspirasi />} />
+        <Route path="akun-saya" element={halaman('Akun Saya', undefined, <AkunSaya />)} />
       </Route>
     </Routes>
   )
