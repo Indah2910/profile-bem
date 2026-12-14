@@ -1,5 +1,5 @@
-import logoBem from '../../assets/bem.png'
-import logoKabinet from '../../assets/kabinet.png'
+import logoBem from '../../assets/bem.PNG'
+import logoKabinet from "../../assets/kabinet.PNG";
 import useLogo from '../../hooks/useLogo'
 
 const sumber = { bem: logoBem, kabinet: logoKabinet }
