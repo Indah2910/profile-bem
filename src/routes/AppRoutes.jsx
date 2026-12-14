@@ -44,7 +44,20 @@ export default function AppRoutes() {
         <Route path="konten/slide" element={halaman('Slide Beranda', 'Foto yang berganti otomatis di bagian paling atas Beranda.', <EditorSlide />)} />
         <Route path="konten/profil" element={halaman('Tentang, Visi, dan Misi', 'Teks "Apa itu BEM", visi, dan daftar misi di Beranda.', <EditorProfil />)} />
         <Route path="konten/logo" element={halaman('Logo dan Kabinet', 'Gambar logo BEM dan kabinet, serta makna logo kabinet.', <EditorLogo />)} />
-        <Route path="konten/kepengurusan" element={halaman('Kepengurusan', 'Profil, tugas, anggota, dan program kerja setiap kelompok.', <EditorPengurus />)} />
+        
+        <Route
+          path="konten/kepengurusan"
+          element={<Navigate to="presiden" replace />}
+        />
+        <Route
+          path="konten/kepengurusan/:grup"
+          element={halaman(
+            'Edit Kepengurusan',
+            'Kelola profil, tugas, anggota, dan program kerja kelompok.',
+            <EditorPengurus />
+          )}
+        />
+
         <Route path="konten/kontak" element={halaman('Kontak', 'Instagram, email, dan kontak lain di bagian bawah web.', <EditorKontak />)} />
         <Route path="akun" element={halaman('Daftar Admin', 'Tambah, ubah, atau hapus pengurus yang boleh masuk ke dashboard.', <PanelAkun />)} />
         <Route path="akun-saya" element={halaman('Akun Saya', undefined, <AkunSaya />)} />

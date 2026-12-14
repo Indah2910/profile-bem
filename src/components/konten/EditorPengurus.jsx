@@ -1,3 +1,4 @@
+import { useParams } from 'react-router-dom'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { KEMENTERIAN } from '../../data/struktur'
 import { gabung } from '../../hooks/useStruktur'
@@ -6,7 +7,7 @@ import Button from '../ui/Button'
 import Card from '../ui/Card'
 import Konfirmasi from '../ui/Konfirmasi'
 import Modal from '../ui/Modal'
-import Tabs from '../ui/Tabs'
+// import Tabs from '../ui/Tabs'
 import BarisOrang from './BarisOrang'
 import FormPengurus from './FormPengurus'
 import PanelProfil from './PanelProfil'
@@ -26,7 +27,10 @@ const GRUP = [
 export default function EditorPengurus() {
   const [data, setData] = useState(null)
   const [galat, setGalat] = useState('')
-  const [grup, setGrup] = useState(GRUP[0].id)
+  const { grup: grupParam } = useParams()
+  const grup = GRUP.some((item) => item.id === grupParam)
+    ? grupParam
+    : GRUP[0].id
   const [form, setForm] = useState(null) // { peran, item? }
   const [hapus, setHapus] = useState(null)
   const [busy, setBusy] = useState(false)
@@ -66,13 +70,33 @@ export default function EditorPengurus() {
 
   return (
     <div className="space-y-5">
-      <p className="rounded-xl bg-white p-4 text-sm text-stone-600 ring-1 ring-rose-100">
-        Selama sebuah kelompok belum diisi, halaman Struktur memakai <b>data contoh</b>. Begitu kamu menyimpan atau menambahkan apa pun pada kelompok itu,
-        daftar anggota dan program kerja contohnya <b>diganti seluruhnya</b> dengan yang kamu isi di sini. Karena itu isi semuanya sekaligus.
-      </p>
-      {galat && <p className="rounded-xl bg-red-50 p-4 text-sm text-red-800">{galat}</p>}
+      <div className="relative overflow-hidden rounded-2xl border border-rose-200/70 bg-gradient-to-r from-rose-50 to-white p-4 sm:p-5">
+        <div className="flex items-start gap-3">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#64151d] text-white">
+            <span className="text-lg font-semibold">i</span>
+          </div>
 
-      <Tabs items={GRUP.map((x) => ({ id: x.id, label: x.label }))} aktif={grup} onChange={setGrup} />
+          <div className="min-w-0 flex-1">
+            <div className="mb-1 flex flex-wrap items-center gap-2">
+              <h3 className="text-sm font-bold text-[#64151d]">
+                Informasi Pengelolaan Struktur
+              </h3>
+              <span className="rounded-full bg-rose-100 px-2 py-0.5 text-[10px] font-semibold text-[#64151d]">
+                Penting
+              </span>
+            </div>
+
+            <p className="text-sm leading-relaxed text-stone-600">
+              Kelompok yang belum memiliki data akan menggunakan data contoh.
+              Setelah kamu menyimpan perubahan, data contoh anggota dan program
+              kerja pada kelompok tersebut akan digantikan dengan data yang kamu
+              masukkan. Pastikan seluruh data sudah sesuai sebelum menyimpan.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {galat && <p className="rounded-xl bg-red-50 p-4 text-sm text-red-800">{galat}</p>}
 
       <PanelProfil key={`profil-${grup}`} grup={grup} jabatan={g.jabatan} labelRingkas={g.pimpinan ? 'Ringkasan jabatan' : 'Deskripsi kementerian'}
         kepala={kepala} ringkasAwal={tampil.ringkas ?? tampil.deskripsi}
