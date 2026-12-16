@@ -6,7 +6,7 @@ import SectionTitle from '../ui/SectionTitle'
 
 const ITEMS = [
   { to: '/struktur', judul: 'Struktur dan Proker', teks: 'Kenali pengurus, jobdesk, dan program kerja setiap kementerian.' },
-  { to: '/aspirasi', judul: 'Aspirasi', teks: 'Kirim ide dan masukan untuk BEM, bisa secara anonim.' },
+  { to: '/berita-acara', judul: 'Berita Acara', teks: 'Lihat arsip dokumentasi pelaksanaan kegiatan Organisasi Mahasiswa.' },
 ]
 
 export default function Jelajahi() {
