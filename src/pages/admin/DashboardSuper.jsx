@@ -5,6 +5,7 @@ import { supabase } from '../../lib/supabase'
 import { useAuth } from '../../context/AuthContext'
 import { ROLE_LABEL, MENU_SUPER } from '../../data/peran'
 import { ambilSemua } from '../../services/aspirasi'
+import { ambilDaftar } from '../../services/beritaAcara'
 import useStruktur from '../../hooks/useStruktur'
 import RingkasanAspirasi from '../../components/admin/RingkasanAspirasi'
 import PesanKonfigurasi from '../../components/common/PesanKonfigurasi'
@@ -14,6 +15,8 @@ import Card from '../../components/ui/Card'
 const PINTASAN = MENU_SUPER
   .flatMap((m) => m.anak ?? [m])
   .filter((m) => !m.akhir && m.label !== 'Akun Saya')
+  // menu yang punya submenu diarahkan ke submenu pertamanya
+  .map((m) => (m.to ? m : { ...m, to: m.anak[0].to }))
 
 // Ikon SVG agar tidak membutuhkan library tambahan.
 const IKON = {
@@ -120,21 +123,23 @@ const DESKRIPSI_MENU = {
   'Kepengurusan': 'Kelola data pimpinan dan anggota BEM.',
   'Kontak': 'Perbarui informasi kontak resmi BEM.',
   'Daftar Admin': 'Kelola akun administrator website.',
+  'Berita Acara': 'Kelola arsip dokumentasi kegiatan.',
 }
 
 export default function DashboardSuper() {
   const [daftar, setDaftar] = useState([])
 
+  const [totalBerita, setTotalBerita] = useState('...')
   const { nama, role } = useAuth()
   const { pimpinan, kementerian, memuat } = useStruktur()
 
   useEffect(() => {
-    if (supabase) {
-      ambilSemua()
-        .then(setDaftar)
-        .catch(() => {})
-    }
-  }, [])
+  if (!supabase) return
+  ambilSemua().then(setDaftar).catch(() => {})
+  ambilDaftar()
+    .then((d) => setTotalBerita(d.length))
+    .catch(() => setTotalBerita('-'))
+}, [])
 
   // Menghitung seluruh pimpinan, anggota pendamping,
   // menteri, dan anggota kementerian.
@@ -199,6 +204,13 @@ export default function DashboardSuper() {
       keterangan: 'Aspirasi yang masuk',
       ikon: 'message',
       warna: 'bg-emerald-50 text-emerald-700',
+    },
+    {
+      label: 'Total Berita Acara',
+      nilai: totalBerita,
+      keterangan: 'Arsip kegiatan tersimpan',
+      ikon: 'file',
+      warna: 'bg-violet-50 text-violet-700',
     },
   ]
 

@@ -1,6 +1,3 @@
--- Migrasi tahap 10: program kerja dan info kelompok (ringkasan dan tugas) bisa dikelola dari dashboard.
--- Jalankan sekali di SQL Editor Supabase. Aman dijalankan ulang.
-
 create table if not exists kelompok (
   grup text primary key,                                   -- presiden, wakil, sekretaris, bendahara, atau slug kementerian
   ringkas text check (char_length(ringkas) <= 400),

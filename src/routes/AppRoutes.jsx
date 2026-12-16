@@ -19,6 +19,9 @@ import AdminIndex from '../pages/admin/AdminIndex'
 import AkunSaya from '../pages/admin/AkunSaya'
 import DashboardAspirasi from '../pages/admin/DashboardAspirasi'
 import DashboardSuper from '../pages/admin/DashboardSuper'
+import BeritaAcara from '../pages/public/BeritaAcara'
+import DetailBeritaAcara from '../pages/public/DetailBeritaAcara'
+import KelolaBeritaAcara from '../pages/admin/KelolaBeritaAcara'
 
 const halaman = (judul, deskripsi, el) => <HalamanAdmin judul={judul} deskripsi={deskripsi}>{el}</HalamanAdmin>
 
@@ -28,6 +31,8 @@ export default function AppRoutes() {
       <Route element={<PublicLayout />}>
         <Route path="/" element={<Beranda />} />
         <Route path="/struktur" element={<Struktur />} />
+        <Route path="/berita-acara" element={<BeritaAcara />} />
+        <Route path="/berita-acara/:id" element={<DetailBeritaAcara />} />
         <Route path="/aspirasi" element={<Aspirasi />} />
         <Route path="/masuk" element={<Masuk />} />
         <Route path="*" element={<NotFound />} />
@@ -57,7 +62,7 @@ export default function AppRoutes() {
             <EditorPengurus />
           )}
         />
-
+        <Route path="berita-acara" element={halaman('Berita Acara', 'Kelola dokumentasi program kerja.', <KelolaBeritaAcara />)} />
         <Route path="konten/kontak" element={halaman('Kontak', 'Instagram, email, dan kontak lain di bagian bawah web.', <EditorKontak />)} />
         <Route path="akun" element={halaman('Daftar Admin', 'Tambah, ubah, atau hapus pengurus yang boleh masuk ke dashboard.', <PanelAkun />)} />
         <Route path="akun-saya" element={halaman('Akun Saya', undefined, <AkunSaya />)} />

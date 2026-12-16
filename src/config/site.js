@@ -10,6 +10,7 @@ export const SITE = {
 export const NAV_LINKS = [
   { to: '/', label: 'Beranda' },
   { to: '/struktur', label: 'Struktur' },
+  { to: '/berita-acara', label: 'Berita Acara' },
   { to: '/aspirasi', label: 'Aspirasi' },
 ]
 

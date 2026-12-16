@@ -1,6 +1,3 @@
--- BEM UHN: skema database tahap Supabase (aspirasi dan akun admin)
--- Jalankan di Supabase: SQL Editor > New query > tempel semua > Run.
-
 -- ========== Tabel ==========
 create table profiles (
   id uuid primary key references auth.users on delete cascade,
@@ -91,13 +88,9 @@ $$;
 revoke all on function daftar_akun() from public, anon;
 grant execute on function daftar_akun() to authenticated;
 
--- ========== Hak akses dasar ke Data API ==========
--- Proyek Supabase baru tidak selalu memberi hak akses otomatis ke tabel baru, jadi ditulis eksplisit.
--- Siapa boleh membaca atau mengubah baris tetap diatur oleh RLS di atas.
 grant usage on schema public to anon, authenticated;
 grant select, insert, update, delete on profiles to authenticated;
 
--- ========== Kelola Konten (tahap 9) ==========
 -- ========== Penyimpanan foto (bucket publik, maksimal 5 MB per berkas) ==========
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('konten', 'konten', true, 5242880, array['image/webp', 'image/jpeg', 'image/png'])
@@ -152,7 +145,6 @@ create table if not exists pengurus (
 );
 create unique index if not exists pengurus_satu_kepala on pengurus (grup) where peran = 'kepala';
 
--- ========== Aturan akses: semua orang boleh membaca, hanya Super Admin yang boleh mengubah ==========
 alter table slide_beranda enable row level security;
 alter table kontak enable row level security;
 alter table konten enable row level security;
@@ -182,12 +174,10 @@ drop policy if exists "super kelola" on pengurus;
 create policy "super kelola" on pengurus for all to authenticated
   using (public.app_role() = 'super') with check (public.app_role() = 'super');
 
--- ========== Hak akses dasar ke Data API ==========
 grant select on slide_beranda, kontak, konten, pengurus to anon, authenticated;
 grant insert, update, delete on slide_beranda, kontak, konten, pengurus to authenticated;
 grant usage on sequence slide_beranda_id_seq, kontak_id_seq, pengurus_id_seq to authenticated;
 
--- ========== Program kerja dan info kelompok (tahap 10) ==========
 create table if not exists kelompok (
   grup text primary key,                                   -- presiden, wakil, sekretaris, bendahara, atau slug kementerian
   ringkas text check (char_length(ringkas) <= 400),
@@ -205,7 +195,6 @@ create table if not exists proker (
 );
 create index if not exists proker_grup_idx on proker (grup, urutan);
 
--- Kelompok yang sudah punya data pengurus ditandai sebagai "sudah diisi data asli".
 insert into kelompok (grup) select distinct grup from pengurus on conflict do nothing;
 
 alter table kelompok enable row level security;
@@ -226,11 +215,3 @@ create policy "super kelola" on proker for all to authenticated
 grant select on kelompok, proker to anon, authenticated;
 grant insert, update, delete on kelompok, proker to authenticated;
 grant usage on sequence proker_id_seq to authenticated;
-
-
--- ========== Membuat Super Admin pertama ==========
--- 1) Supabase > Authentication > Users > Add user (isi email dan password, centang Auto Confirm User).
--- 2) Jalankan perintah ini setelah mengganti email dan nama:
---
--- insert into profiles (id, nama, role)
--- select id, 'Nama Kamu', 'super' from auth.users where email = 'emailkamu@example.com';
