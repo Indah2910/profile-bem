@@ -135,7 +135,7 @@ export default function Chatbot() {
           </form>
         </section>
       )}
-      <button onClick={() => setBuka(!buka)} aria-label={buka ? 'Tutup chat' : 'Buka chat dengan Bara'} aria-expanded={buka} className="m-auto grid h-20 w-20 place-items-center rounded-full border border-sand bg-sand shadow-xl">
+      <button onClick={() => setBuka(!buka)} aria-label={buka ? 'Tutup chat' : 'Buka chat dengan Bara'} aria-expanded={buka} className="m-auto grid h-18 w-18 place-items-center rounded-full border border-sand bg-sand shadow-xl">
         <Maskot pose={ketik ? 'think' : buka ? 'wave' : 'hi'} className="w-16" />
       </button>
       {/* Bentuk bulu yang dipakai sayap maskot */}
