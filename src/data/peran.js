@@ -26,6 +26,7 @@ export const MENU_SUPER = [
   { to: '/admin/super', label: 'Ringkasan', akhir: true },
   { to: '/admin/super/aspirasi', label: 'Aspirasi' },
   { to: '/admin/super/berita-acara', label: 'Berita Acara' },
+  { to: '/admin/super/faq', label: 'Kelola FAQ' },
   {
     label: 'Kelola Konten',
     anak: [

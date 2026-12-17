@@ -22,6 +22,7 @@ import DashboardSuper from '../pages/admin/DashboardSuper'
 import BeritaAcara from '../pages/public/BeritaAcara'
 import DetailBeritaAcara from '../pages/public/DetailBeritaAcara'
 import KelolaBeritaAcara from '../pages/admin/KelolaBeritaAcara'
+import KelolaFaq from '../pages/admin/KelolaFaq'
 
 const halaman = (judul, deskripsi, el) => <HalamanAdmin judul={judul} deskripsi={deskripsi}>{el}</HalamanAdmin>
 
@@ -49,6 +50,7 @@ export default function AppRoutes() {
         <Route path="konten/slide" element={halaman('Slide Beranda', 'Foto yang berganti otomatis di bagian paling atas Beranda.', <EditorSlide />)} />
         <Route path="konten/profil" element={halaman('Tentang, Visi, dan Misi', 'Teks "Apa itu BEM", visi, dan daftar misi di Beranda.', <EditorProfil />)} />
         <Route path="konten/logo" element={halaman('Logo dan Kabinet', 'Gambar logo BEM dan kabinet, serta makna logo kabinet.', <EditorLogo />)} />
+        <Route path="faq" element={halaman('Kelola FAQ', 'Pertanyaan dan jawaban chatbot Bara.', <KelolaFaq />)} />
         
         <Route
           path="konten/kepengurusan"
