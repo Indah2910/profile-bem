@@ -514,11 +514,12 @@
   }
 
   .bara-launcher {
-    width: 56px;
-    height: 56px;
+    width: 72px;
+    height: 72px;
   }
 
   .bara-launcher-mascot {
-    width: 50px;
+    width: 70px;
+    filter: drop-shadow(0 4px 8px rgba(128, 0, 32, .25));
   }
 }
