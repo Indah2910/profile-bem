@@ -239,16 +239,30 @@ export default function Chatbot() {
   // Jika keyboard terbuka, panel menyesuaikan visual viewport
   const mobile = viewport.width < 640
 
+  const keyboardOpen =
+  window.innerHeight - viewport.height > 150
+
   const panelStyle = mobile
-    ? {
-        position: 'fixed',
-        top: `${Math.max(8, viewport.offsetTop + 8)}px`,
-        height: `${Math.max(220, viewport.height - 16)}px`,
-        bottom: 'auto',
-        right: '8px',
-        left: '8px',
-        width: 'auto',
-      }
+    ? keyboardOpen
+      ? {
+          position: 'fixed',
+          top: `${viewport.offsetTop + 8}px`,
+          height: `${Math.max(200, viewport.height - 16)}px`,
+          bottom: 'auto',
+          right: '12px',
+          left: '12px',
+          width: 'auto',
+        }
+      : {
+          position: 'fixed',
+          top: 'auto',
+          bottom: '80px',
+          height: 'min(68dvh, 520px)',
+          maxHeight: 'calc(100dvh - 110px)',
+          right: '12px',
+          left: '12px',
+          width: 'auto',
+        }
     : undefined
 
   return (
