@@ -1,6 +1,6 @@
-
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import useKontak from '../../hooks/useKontak'
 import useStruktur from '../../hooks/useStruktur'
 import { supabase } from '../../lib/supabase'
 import B, { HEAD } from './maskot'
@@ -9,14 +9,34 @@ import './bara.css'
 const SAMBUTAN = 'Halo! Aku Bara. Ada yang bisa aku bantu seputar BEM UHN?'
 
 const ABAIKAN = new Set(
-  'apa saja siapa bagaimana cara yang di ke dari dan atau ada itu ini bem uhn saya aku kah dong ya untuk dengan'.split(' ')
+  'apa apakah saja siapa bagaimana gimana cara yang di ke dari dan atau ada itu ini bem uhn saya aku kah dong ya untuk dengan tolong mau ingin tahu info informasi bisa boleh sih nih mengenai tentang seputar'.split(' ')
 )
 
+const bersih = (t) =>
+  t.toLowerCase().replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim()
+
 const kata = (t) =>
-  t.toLowerCase()
-    .replace(/[^a-z0-9\s]/g, ' ')
-    .split(/\s+/)
+  bersih(t)
+    .split(' ')
+    .map((k) => k.replace(/(nya|lah|kah)$/, ''))
     .filter((k) => k.length > 1 && !ABAIKAN.has(k))
+
+// Bentuk dasar kata Indonesia sederhana: mengirim -> kirim, menyampaikan -> sampaikan.
+const varian = (w) => {
+  const v = [w]
+  const m = w.match(/^(meng|meny|mem|men|me|peng|peny|pem|pen|pe|ber|ter|di|ke)(.{3,})$/)
+  if (m) {
+    v.push(m[2])
+    if (m[1] === 'meng' || m[1] === 'peng') v.push(`k${m[2]}`)
+    if (m[1] === 'meny' || m[1] === 'peny') v.push(`s${m[2]}`)
+    if (m[1] === 'mem' || m[1] === 'pem') v.push(`p${m[2]}`)
+    if (m[1] === 'men' || m[1] === 'pen') v.push(`t${m[2]}`)
+  }
+  return v
+}
+const mirip = (a, b) =>
+  a === b || (Math.min(a.length, b.length) >= 4 && (a.includes(b) || b.includes(a)))
+const sama = (a, b) => varian(a).some((x) => varian(b).some((y) => mirip(x, y)))
 
 const Maskot = ({ pose = 'hi', kepala, className }) => (
   <span
@@ -27,12 +47,22 @@ const Maskot = ({ pose = 'hi', kepala, className }) => (
   />
 )
 
-// Tombol pertanyaan cepat
+// Tombol pertanyaan cepat: [teks di tombol, pertanyaan FAQ]
 const CEPAT = [
   ['Cara kirim aspirasi?', 'Bagaimana cara menyampaikan aspirasi?'],
   ['Siapa pengurusnya?', 'Siapa saja pengurus BEM UHN?'],
   ['Apa prokernya?', 'Apa saja program kerja BEM?'],
   ['Aspirasi anonim ngga?', 'Apakah aspirasi bisa dikirim secara anonim?'],
+]
+
+// FAQ bawaan: tetap berjalan walau tabel faq di Supabase belum diisi.
+// Pertanyaan yang sama di Supabase akan menimpanya.
+const FAQ_BAWAAN = [
+  { kategori: 'Aspirasi', pertanyaan: 'Bagaimana cara menyampaikan aspirasi?', jawaban: 'Buka menu Aspirasi, pilih kategori, tulis judul dan isi, lalu kirim.', kata_kunci: ['aspirasi', 'saran', 'keluhan', 'masukan', 'kirim', 'sampaikan', 'lapor'] },
+  { kategori: 'Aspirasi', pertanyaan: 'Apakah aspirasi bisa dikirim secara anonim?', jawaban: 'Bisa. Jika memilih anonim, nama, NIM, dan email tidak disimpan.', kata_kunci: ['anonim', 'rahasia', 'identitas', 'nama', 'samar'] },
+  { kategori: 'Aspirasi', pertanyaan: 'Apakah aspirasi saya akan ditanggapi?', jawaban: 'Aspirasi dibaca oleh admin BEM dan ditanggapi. Aspirasi yang sudah ditanggapi dapat ditampilkan di halaman Aspirasi.', kata_kunci: ['tanggap', 'balas', 'respon', 'jawab', 'status'] },
+  { kategori: 'Tentang BEM', pertanyaan: 'Apa itu BEM UHN?', jawaban: 'BEM UHN adalah Badan Eksekutif Mahasiswa Universitas Harkat Negeri, lembaga eksekutif mahasiswa tingkat universitas.', kata_kunci: ['pengertian', 'tentang', 'definisi', 'organisasi', 'badan eksekutif'] },
+  { kategori: 'Tentang BEM', pertanyaan: 'Di mana melihat dokumentasi kegiatan?', jawaban: 'Buka menu Berita Acara untuk melihat arsip dokumentasi program kerja.', kata_kunci: ['dokumentasi', 'berita', 'acara', 'foto', 'arsip', 'kegiatan'] },
 ]
 
 // FAQ otomatis dari data struktur organisasi
@@ -48,14 +78,7 @@ function faqStruktur({ pimpinan, kementerian }) {
     {
       kategori: 'Kepengurusan',
       pertanyaan: 'Siapa saja pengurus BEM UHN?',
-      kata_kunci: [
-        'pengurus',
-        'presiden',
-        'wakil',
-        'sekretaris',
-        'bendahara',
-        'menteri',
-      ],
+      kata_kunci: ['pengurus', 'presiden', 'wakil', 'sekretaris', 'bendahara', 'menteri', 'keuangan'],
       jawaban: [
         ...Object.entries(jabatan).map(
           ([k, v]) => `${v}: ${pimpinan[k]?.nama ?? '-'}`
@@ -74,13 +97,7 @@ function faqStruktur({ pimpinan, kementerian }) {
     {
       kategori: 'Program Kerja',
       pertanyaan: 'Apa saja program kerja BEM?',
-      kata_kunci: [
-        'program',
-        'kerja',
-        'proker',
-        'kegiatan',
-        'agenda',
-      ],
+      kata_kunci: ['program', 'kerja', 'proker', 'kegiatan', 'agenda'],
       jawaban:
         kementerian
           .filter((k) => k.proker?.length)
@@ -95,20 +112,22 @@ function faqStruktur({ pimpinan, kementerian }) {
 
 function cari(teks, faq) {
   const q = kata(teks)
+  const norm = bersih(teks)
+  if (!q.length) return []
 
   return faq
     .map((f) => {
-      const sasaran = new Set([
-        ...kata(f.pertanyaan),
-        ...(f.kata_kunci ?? []).flatMap(kata),
-      ])
+      const sasaran = [
+        ...new Set([...kata(f.pertanyaan), ...(f.kata_kunci ?? []).flatMap(kata)]),
+      ]
+      const cocok = q.filter((k) => sasaran.some((x) => sama(k, x))).length
+      const persis = bersih(f.pertanyaan) === norm
 
-      const cocok = q.filter((k) => sasaran.has(k)).length
-      const persis = f.pertanyaan.toLowerCase() === teks.toLowerCase()
-
+      // Prioritas: cocok persis, lalu seberapa banyak kata pengunjung tertangkap,
+      // lalu kerapatan terhadap FAQ.
       return {
         ...f,
-        skor: persis ? 2 : cocok / (q.length || 1),
+        skor: persis ? 2 : cocok / q.length + (cocok / (sasaran.length || 1)) * 0.1,
       }
     })
     .filter((f) => f.skor > 0)
@@ -135,7 +154,27 @@ export default function Chatbot() {
   const timer = useRef(null)
   const inputRef = useRef(null)
 
-  const faq = [...faqStruktur(useStruktur()), ...dbFaq]
+  const struktur = useStruktur()
+  const kontak = useKontak()
+
+  // Urutan gabung: bawaan, struktur/kontak, lalu Supabase (yang terakhir menimpa).
+  const faq = (() => {
+    const dinamis = [
+      ...faqStruktur(struktur),
+      {
+        kategori: 'Tentang BEM',
+        pertanyaan: 'Bagaimana cara menghubungi BEM?',
+        kata_kunci: ['kontak', 'hubungi', 'email', 'instagram', 'telepon', 'sekretariat', 'alamat'],
+        jawaban:
+          kontak.map((k) => `${k.label}: ${k.teks}`).join('\n') ||
+          'Hubungi pengurus BEM melalui halaman Aspirasi.',
+      },
+    ]
+    const urut = new Map(
+      [...FAQ_BAWAAN, ...dinamis, ...dbFaq].map((f) => [bersih(f.pertanyaan), f])
+    )
+    return [...urut.values()]
+  })()
 
   // Deteksi tinggi layar yang terlihat saat keyboard muncul
   useEffect(() => {
@@ -202,15 +241,15 @@ export default function Chatbot() {
       const hasil = cari(t, faq)
       let balas
 
-      if (/^(halo|hai|hi|assalamualaikum)\b/i.test(t)) {
+      if (/^(halo|hai|hi|hello|assalamualaikum|selamat|hallo|hi|haiii|haii| (pagi|siang|sore|malam))[\s!.,]*$/i.test(t)) {
         balas = {
           isi: 'Halo juga! Ada yang bisa saya bantu?',
         }
-      } else if (/terima ?kasih|makasih/i.test(t)) {
+      } else if (/terima ?kasih|makasih|thank ?you|tanks|makasi|tq|terimakasi|mksh|mks|tengkyu|makasii|terimakasii/i.test(t)) {
         balas = {
           isi: 'Sama-sama! Senang bisa membantu. 🔥',
         }
-      } else if (hasil[0]?.skor >= 0.5) {
+      } else if (hasil[0]?.skor >= 0.6) {
         balas = {
           isi: hasil[0].jawaban,
         }
@@ -240,7 +279,7 @@ export default function Chatbot() {
   const mobile = viewport.width < 640
 
   const keyboardOpen =
-  window.innerHeight - viewport.height > 150
+    window.innerHeight - viewport.height > 150
 
   const panelStyle = mobile
     ? keyboardOpen
@@ -374,7 +413,7 @@ export default function Chatbot() {
             </div>
           )}
 
-          {/* Form pencarian / pertanyaan */}
+          {/* Form pertanyaan */}
           <form
             onSubmit={(e) => {
               e.preventDefault()
